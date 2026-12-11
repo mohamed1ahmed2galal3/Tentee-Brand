@@ -7,7 +7,7 @@
 export const WHATSAPP_NUMBER = "201215356688";
 
 export const CURRENCY = { en: "EGP", ar: "ج.م" };
-export const SIZES = ["S", "M", "L", "XL", "XXL"];
+export const SIZES = ["M", "L", "XL"];
 
 // Shipping: flat fee, free when the cart has this many pieces or more
 export const SHIPPING_FEE = 80;
