@@ -5,6 +5,7 @@ import { getProduct } from "../data/products";
 import { SIZES } from "../config";
 import { Frame, useProductImages, probe } from "../components/SmartImage";
 import { Qty } from "../components/CartDrawer";
+import Price from "../components/Price";
 
 export default function ProductPage() {
   const { slug } = useParams();
@@ -71,7 +72,7 @@ export default function ProductPage() {
           <div className="mono pink tiny">{p.badge[lang]} · / {p.code}</div>
           <h1 className="pdp-title">{p.name[lang]}</h1>
           <div className="muted small color-line"><i className="swatch" style={{ background: p.swatch }} />{p.color[lang]}</div>
-          <div className="pdp-price mono">{money(p.price)}</div>
+          <div className="pdp-price"><Price p={p} /></div>
 
           <div className="field-head">
             <span>{t.size}</span>

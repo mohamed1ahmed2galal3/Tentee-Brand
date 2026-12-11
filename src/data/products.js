@@ -13,6 +13,7 @@ export const products = [
     name: { en: "Signature Crew", ar: "سيجنتشر كرو" },
     color: { en: "Grey / Hot pink · Crewneck", ar: "رصاصي / فوشيا · كرو نك" },
     price: 850,
+    oldPrice: 1100,
     soldOut: [], // e.g. ["XXL"]
     swatch: "#6f6b76",
     details: {
@@ -40,6 +41,7 @@ export const products = [
     name: { en: "Unseen Crew", ar: "أنسين كرو" },
     color: { en: "Black / Baby blue · Graphic crewneck", ar: "أسود / سماوي فاتح · كرو نك جرافيك" },
     price: 850,
+    oldPrice: 1100,
     soldOut: [],
     swatch: "#0d0d0f",
     details: {

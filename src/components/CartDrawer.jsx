@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import { SHIPPING_FEE } from "../config";
+import Price from "./Price";
 import { Frame, useProductImages } from "./SmartImage";
 
 function Qty({ value, onChange, t, min = 1 }) {
@@ -21,7 +22,7 @@ function Thumb({ slug }) {
 }
 
 export default function CartDrawer() {
-  const { t, lang, count, lines, subtotal, shipping, freeShipping, total, money, setQty, removeItem, cartOpen, setCartOpen, buildWhatsAppUrl } = useApp();
+  const { t, lang, count, lines, subtotal, savings, shipping, freeShipping, total, money, setQty, removeItem, cartOpen, setCartOpen, buildWhatsAppUrl } = useApp();
   const nav = useNavigate();
   const [form, setForm] = useState({ name: "", address: "" });
   const [errors, setErrors] = useState({});
@@ -79,7 +80,7 @@ export default function CartDrawer() {
                         <button className="link-btn" onClick={() => removeItem(l.slug, l.size)}>{t.remove}</button>
                       </div>
                     </div>
-                    <div className="cart-price mono">{money(l.qty * l.product.price)}</div>
+                    <div className="cart-price"><Price p={l.product} qty={l.qty} /></div>
                   </li>
                 ))}
               </ul>
@@ -109,6 +110,7 @@ export default function CartDrawer() {
             </div>
 
             <div className="drawer-foot">
+              {savings > 0 && <div className="sum-row save-row"><span>{t.saved}</span><span className="mono">- {money(savings)}</span></div>}
               <div className="sum-row muted"><span>{t.subtotal}</span><span className="mono">{money(subtotal)}</span></div>
               <div className="sum-row muted"><span>{t.shipping}</span><span className="mono">{shipping === 0 ? t.free : money(shipping)}</span></div>
               <div className="total-row">

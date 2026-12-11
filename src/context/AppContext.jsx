@@ -67,6 +67,7 @@ export function AppProvider({ children }) {
   );
   const count = lines.reduce((s, l) => s + l.qty, 0);
   const subtotal = lines.reduce((s, l) => s + l.qty * l.product.price, 0);
+  const savings = lines.reduce((s, l) => s + l.qty * Math.max(0, (l.product.oldPrice || l.product.price) - l.product.price), 0);
   const freeShipping = count >= FREE_SHIPPING_MIN_QTY;
   const shipping = lines.length === 0 || freeShipping ? 0 : SHIPPING_FEE;
   const total = subtotal + shipping;
@@ -79,10 +80,12 @@ export function AppProvider({ children }) {
         `   ${w.color}: ${l.product.color[lang].split("·")[0].trim()}\n` +
         `   ${w.size}: ${l.size}\n` +
         `   ${w.qty}: ${l.qty}\n` +
-        `   ${money(l.qty * l.product.price)}`
+        `   ${money(l.qty * l.product.price)}` +
+        (l.product.oldPrice > l.product.price ? ` (${w.was}: ${money(l.qty * l.product.oldPrice)})` : "")
     );
     const text =
       `${w.hello}\n\n${rows.join("\n\n")}\n\n` +
+      (savings > 0 ? `${w.saved}: ${money(savings)}\n` : "") +
       `${w.subtotal}: ${money(subtotal)}\n` +
       `${w.shipping}: ${shipping === 0 ? w.free : money(shipping)}\n` +
       `${w.total}: ${money(total)}\n\n` +
@@ -91,7 +94,7 @@ export function AppProvider({ children }) {
   };
 
   const value = {
-    lang, t, toggleLang, lines, count, subtotal, shipping, freeShipping, total, money,
+    lang, t, toggleLang, lines, count, subtotal, savings, shipping, freeShipping, total, money,
     addItem, setQty, removeItem,
     cartOpen, setCartOpen, buildWhatsAppUrl,
   };

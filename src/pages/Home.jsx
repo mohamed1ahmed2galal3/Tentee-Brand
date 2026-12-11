@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useApp } from "../context/AppContext";
 import { products } from "../data/products";
 import { Photo, useProductImages, Frame } from "../components/SmartImage";
+import Price from "../components/Price";
 
 /* ---------- HERO ---------- */
 function Hero() {
@@ -102,7 +103,7 @@ function Card({ p }) {
           <div className="mono muted tiny">TENTEE* / {lang === "ar" ? "كرو نك" : "CREWNECKS"}</div>
           <h3 className="card-name">{p.name[lang]}</h3>
           <div className="muted small">{p.color[lang]}</div>
-          <div className="card-price mono">{p.price.toLocaleString("en-US")} <small>{t.filters && (lang === "ar" ? "ج.م" : "EGP")}</small></div>
+          <div className="card-price"><Price p={p} /></div>
         </div>
         <Link to={`/product/${p.slug}`} className="plus" aria-label={p.name[lang]}>+</Link>
       </div>
