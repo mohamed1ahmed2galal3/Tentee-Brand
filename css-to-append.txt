@@ -1,0 +1,6 @@
+/* ---------- shipping ---------- */
+.ship-note{border:1px dashed var(--pink);padding:12px 14px;display:grid;gap:4px;font-size:13px;color:var(--pink-soft);background:#170a11}
+.ship-note .mono{color:var(--pink);font-size:10px}
+.ship-note.free{border-style:solid;background:#1a0b14}
+.ship-note b{color:var(--pink);font-weight:600}
+.sum-row{display:flex;justify-content:space-between;font-size:13px}

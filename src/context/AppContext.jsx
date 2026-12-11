@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from "react";
 import { dict } from "../i18n";
 import { getProduct } from "../data/products";
-import { CURRENCY, WHATSAPP_NUMBER } from "../config";
+import { CURRENCY, WHATSAPP_NUMBER, SHIPPING_FEE, FREE_SHIPPING_MIN_QTY } from "../config";
 
 const Ctx = createContext(null);
 export const useApp = () => useContext(Ctx);
@@ -66,7 +66,10 @@ export function AppProvider({ children }) {
     [items]
   );
   const count = lines.reduce((s, l) => s + l.qty, 0);
-  const total = lines.reduce((s, l) => s + l.qty * l.product.price, 0);
+  const subtotal = lines.reduce((s, l) => s + l.qty * l.product.price, 0);
+  const freeShipping = count >= FREE_SHIPPING_MIN_QTY;
+  const shipping = lines.length === 0 || freeShipping ? 0 : SHIPPING_FEE;
+  const total = subtotal + shipping;
 
   const buildWhatsAppUrl = ({ name, address }) => {
     const w = t.wa;
@@ -80,13 +83,15 @@ export function AppProvider({ children }) {
     );
     const text =
       `${w.hello}\n\n${rows.join("\n\n")}\n\n` +
+      `${w.subtotal}: ${money(subtotal)}\n` +
+      `${w.shipping}: ${shipping === 0 ? w.free : money(shipping)}\n` +
       `${w.total}: ${money(total)}\n\n` +
       `${w.name}: ${name}\n${w.address}: ${address}\n\n${w.thanks}`;
     return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
   };
 
   const value = {
-    lang, t, toggleLang, lines, count, total, money,
+    lang, t, toggleLang, lines, count, subtotal, shipping, freeShipping, total, money,
     addItem, setQty, removeItem,
     cartOpen, setCartOpen, buildWhatsAppUrl,
   };

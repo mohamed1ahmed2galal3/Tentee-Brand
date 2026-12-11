@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useApp } from "../context/AppContext";
+import { SHIPPING_FEE } from "../config";
 import { Frame, useProductImages } from "./SmartImage";
 
 function Qty({ value, onChange, t, min = 1 }) {
@@ -20,7 +21,7 @@ function Thumb({ slug }) {
 }
 
 export default function CartDrawer() {
-  const { t, lang, lines, total, money, setQty, removeItem, cartOpen, setCartOpen, buildWhatsAppUrl } = useApp();
+  const { t, lang, count, lines, subtotal, shipping, freeShipping, total, money, setQty, removeItem, cartOpen, setCartOpen, buildWhatsAppUrl } = useApp();
   const nav = useNavigate();
   const [form, setForm] = useState({ name: "", address: "" });
   const [errors, setErrors] = useState({});
@@ -85,6 +86,13 @@ export default function CartDrawer() {
 
               <div className="info-form">
                 <h3>{t.yourInfo}</h3>
+                <div className={`ship-note ${freeShipping ? "free" : ""}`}>
+                  <span className="mono">{t.shipping}</span>
+                  <p>
+                    {freeShipping ? t.shipFreeNote : t.shipNote.replace("{fee}", money(SHIPPING_FEE))}
+                    {!freeShipping && count === 1 && <><br /><b>{t.shipAddMore}</b></>}
+                  </p>
+                </div>
                 <label>
                   <span>{t.name}</span>
                   <input value={form.name} placeholder={t.namePh} autoComplete="name"
@@ -101,6 +109,8 @@ export default function CartDrawer() {
             </div>
 
             <div className="drawer-foot">
+              <div className="sum-row muted"><span>{t.subtotal}</span><span className="mono">{money(subtotal)}</span></div>
+              <div className="sum-row muted"><span>{t.shipping}</span><span className="mono">{shipping === 0 ? t.free : money(shipping)}</span></div>
               <div className="total-row">
                 <span>{t.total}</span>
                 <strong className="mono pink">{money(total)}</strong>
